@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>垃圾分类小助手</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header>
+      <h1>垃圾分类小助手</h1>
+      <nav><a href="./schedule.html">小区收运时间</a></nav>
+    </header>
+    <main>
+      <form id="search">
+        <input id="query" type="search" placeholder="输入物品名称，比如“充电宝”" autocomplete="off">
+      </form>
+      <p id="hint"></p>
+      <ul id="results" class="results"></ul>
+    </main>
+    <script type="module" src="./pages/home.js"></script>
+  </body>
+</html>

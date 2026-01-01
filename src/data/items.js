@@ -1,0 +1,33 @@
+// 常见物品的分类表。街道环卫所每半年核对一次，有争议的条目以所里的书面答复为准。
+// category 取 categories.js 里的键；aliases 是居民常用的叫法。
+
+export const ITEMS = [
+  { id: 'it-001', name: '塑料饮料瓶', category: 'recyclable', aliases: ['矿泉水瓶', '可乐瓶'], tip: '倒空、压扁，瓶盖可以一起投。' },
+  { id: 'it-002', name: '旧报纸', category: 'recyclable', aliases: ['报纸', '杂志'], tip: '保持干燥，捆好再投。' },
+  { id: 'it-003', name: '快递纸箱', category: 'recyclable', aliases: ['纸箱', '纸板'], tip: '拆掉胶带，压平后投放。' },
+  { id: 'it-004', name: '易拉罐', category: 'recyclable', aliases: ['啤酒罐', '饮料罐'], tip: '倒空后踩扁。' },
+  { id: 'it-005', name: '玻璃酱菜瓶', category: 'recyclable', aliases: ['玻璃瓶'], tip: '冲洗干净，碎玻璃用纸包好。' },
+  { id: 'it-006', name: '旧衣服', category: 'recyclable', aliases: ['衣物', '旧鞋'], tip: '洗净装袋，可投放到衣物回收箱。' },
+  { id: 'it-007', name: '废电池', category: 'hazardous', aliases: ['干电池', '纽扣电池', '充电电池'], tip: '单独装袋，投放到有害垃圾桶。' },
+  { id: 'it-008', name: '过期药品', category: 'hazardous', aliases: ['药片', '胶囊', '药膏'], tip: '连同包装一起投放。' },
+  { id: 'it-009', name: '荧光灯管', category: 'hazardous', aliases: ['节能灯', '日光灯'], tip: '小心轻放，避免破碎。' },
+  { id: 'it-010', name: '水银温度计', category: 'hazardous', aliases: ['温度计'], tip: '破碎时用湿纸收集，密封后投放。' },
+  { id: 'it-011', name: '油漆桶', category: 'hazardous', aliases: ['涂料桶'], tip: '盖紧桶盖，残留不要倒进下水道。' },
+  { id: 'it-012', name: '杀虫剂罐', category: 'hazardous', aliases: ['喷雾罐'], tip: '用完再投，不要刺穿。' },
+  { id: 'it-013', name: '剩饭剩菜', category: 'kitchen', aliases: ['剩菜', '米饭'], tip: '沥干水分，去掉包装。' },
+  { id: 'it-014', name: '果皮', category: 'kitchen', aliases: ['香蕉皮', '橘子皮', '西瓜皮'], tip: '大块的切小再投。' },
+  { id: 'it-015', name: '菜叶', category: 'kitchen', aliases: ['菜帮', '烂菜叶'], tip: '去掉捆菜的皮筋。' },
+  { id: 'it-016', name: '鱼骨', category: 'kitchen', aliases: ['鱼刺'], tip: '小骨头可以投厨余。' },
+  { id: 'it-017', name: '茶叶渣', category: 'kitchen', aliases: ['茶渣', '茶包'], tip: '茶包的纸袋一起投即可。' },
+  { id: 'it-018', name: '蛋壳', category: 'kitchen', aliases: ['鸡蛋壳'], tip: '无需清洗。' },
+  { id: 'it-019', name: '大骨头', category: 'residual', aliases: ['猪骨', '牛骨'], tip: '太硬，难以处理，按其他垃圾投放。' },
+  { id: 'it-020', name: '用过的纸巾', category: 'residual', aliases: ['卫生纸', '餐巾纸'], tip: '水溶性差，不可回收。' },
+  { id: 'it-021', name: '陶瓷碗', category: 'residual', aliases: ['碎碗', '瓷盘'], tip: '碎片包好再投。' },
+  { id: 'it-022', name: '一次性餐盒', category: 'residual', aliases: ['外卖盒', '饭盒'], tip: '有油污的按其他垃圾投放。' },
+  { id: 'it-023', name: '烟头', category: 'residual', aliases: ['烟蒂'], tip: '熄灭后再投。' },
+  { id: 'it-024', name: '猫砂', category: 'residual', aliases: ['宠物砂'], tip: '装袋扎紧。' },
+  { id: 'it-025', name: '旧手机', category: 'recyclable', aliases: ['手机', '平板'], tip: '先清除个人数据，可交到电子产品回收点。' },
+  { id: 'it-026', name: '充电宝', category: 'hazardous', aliases: ['移动电源'], tip: '内含电池，按有害垃圾投放。' },
+  { id: 'it-027', name: '核桃壳', category: 'residual', aliases: ['坚果壳', '榴莲壳'], tip: '质地坚硬，按其他垃圾投放。' },
+  { id: 'it-028', name: '咖啡渣', category: 'kitchen', aliases: ['咖啡粉'], tip: '滤纸可一起投。' },
+];

@@ -1,0 +1,48 @@
+/* 配色沿用街道宣传栏：四类垃圾各用桶贴颜色，正文保持高对比度，方便老人看。 */
+body {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+#search input {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.results {
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.85em;
+}
+
+#week td,
+#week th {
+  padding: 0.25rem 0.75rem;
+  text-align: left;
+}

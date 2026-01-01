@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小区收运时间 - 垃圾分类小助手</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header>
+      <a href="./index.html">返回查询</a>
+      <h1>小区收运时间</h1>
+    </header>
+    <main>
+      <label>小区
+        <select id="estate"></select>
+      </label>
+      <button id="show-week" type="button">看一周安排</button>
+      <table id="week" hidden></table>
+      <pre id="week-text" hidden></pre>
+    </main>
+    <script type="module" src="./pages/schedule.js"></script>
+  </body>
+</html>

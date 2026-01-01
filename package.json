@@ -1,0 +1,24 @@
+{
+  "name": "sorting-helper",
+  "version": "1.2.0",
+  "private": true,
+  "description": "街道垃圾分类小助手：物品查询、投放提示和小区收运时间",
+  "type": "module",
+  "source": [
+    "src/index.html",
+    "src/item.html",
+    "src/schedule.html"
+  ],
+  "scripts": {
+    "dev": "parcel",
+    "build": "parcel build",
+    "size": "node scripts/size-report.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "source-map": "^0.7.4"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  }
+}
