@@ -17,7 +17,12 @@
 
 ## 发布
 
-`npm run build` 之后，把 `dist/` 整个目录同步到静态托管的站点根目录。
+`npm run build` 之后，把 `dist/` 整个目录同步到静态托管的站点根目录。构建脚本（`scripts/build.mjs`）保证：
+
+- 打包在临时目录里完成，与 `dist/` 隔离。即使这个检出目录刚跑过 `npm run dev`，开发版脚本（热更新客户端、`localhost` 地址）也不会混进发布产物；
+- `dist/` 里没有 `.map` 文件，脚本和样式里的 `sourceMappingURL` 注释也会被剥掉，源码原文不会随站点泄露。映射保存在发布目录之外的 `.build-maps/`（已 gitignore），仅供 `npm run size` 使用；
+- `dist/` 只保留本次和上一次发布页面会加载的页面、脚本、样式和 Worker，更早发布遗留的文件会被自动清掉；
+- 上一次发布要用的文件如果已被人从 `dist/` 删掉，构建会以非零状态退出并列出缺失文件，不会交出残缺的 `dist/`。
 
 ## 体积报告
 
@@ -26,8 +31,9 @@
 ```sh
 npm run size                 # 文本
 npm run size -- --json       # JSON
-npm run size -- --dist <目录>
+npm run size -- --dist <目录> --maps <映射目录>
 ```
 
 它读构建目录里的每个页面：页面直接引用的脚本和样式算首屏，importmap 里的脚本（按需加载的模块和 Worker）单独列出；
-再按每个脚本的 source map 把字节归到 `src/` 下的源文件。
+映射默认从发布目录之外的 `.build-maps/` 读取，按生成代码里每一段映射到的 `src/` 源文件累计 UTF-8 字节，
+首屏字节数与 `dist/` 里对应文件的实际大小一致；没有映射的部分记在 `<unmapped>`，找不到映射文件的整份记在 `<no map>`。

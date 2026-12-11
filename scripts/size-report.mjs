@@ -7,6 +7,10 @@
 // （书评式的延迟模块和 Worker 都在这里）。字节归属读脚本末尾 sourceMappingURL 指向的 source map，
 // 按生成代码里每一段映射到的源文件累计 UTF-8 字节；没有映射的部分记在 <unmapped>，找不到映射文件的整份记在 <no map>。
 
+// 发布目录里不再放 source map（避免泄露 src/ 源码原文）；构建时映射被挪到发布目录
+// 之外的 .build-maps/，这里按脚本同名的 .map 去那里找，找不到再回落到脚本旁的
+// sourceMappingURL（本地临时目录和老测试仍可用）。
+
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -69,7 +73,7 @@ export function attribute(code, consumer) {
   return totals;
 }
 
-async function fileSources(distDir, rel) {
+async function fileSources(distDir, mapsDir, rel) {
   const buffer = await readOptional(path.join(distDir, rel));
   if (buffer === null) {
     return { bytes: 0, missing: true, sources: {} };
@@ -78,8 +82,13 @@ async function fileSources(distDir, rel) {
     return { bytes: buffer.length, sources: {} };
   }
   const code = buffer.toString('utf8');
+  // 优先用发布目录之外、与脚本同名的映射；其次按脚本里的 sourceMappingURL 注释找。
+  const externalMap = mapsDir && (await readOptional(path.join(mapsDir, `${path.basename(rel)}.map`), 'utf8'));
   const ref = lastMapReference(code);
-  const raw = ref && !ref.startsWith('data:') ? await readOptional(path.join(distDir, path.dirname(rel), ref), 'utf8') : null;
+  const inlineMap = ref && !ref.startsWith('data:')
+    ? await readOptional(path.join(distDir, path.dirname(rel), ref), 'utf8')
+    : null;
+  const raw = externalMap || inlineMap;
   if (!raw) {
     return { bytes: buffer.length, sources: { '<no map>': buffer.length } };
   }
@@ -91,11 +100,11 @@ async function fileSources(distDir, rel) {
   }
 }
 
-async function pageReport(distDir, htmlName) {
+async function pageReport(distDir, mapsDir, htmlName) {
   const { firstScreen, lazy } = pageAssets(await readFile(path.join(distDir, htmlName), 'utf8'));
   const sources = {};
   const describe = async (rel) => {
-    const info = await fileSources(distDir, rel);
+    const info = await fileSources(distDir, mapsDir, rel);
     for (const [source, bytes] of Object.entries(info.sources)) addTo(sources, source, bytes);
     return { file: rel, bytes: info.bytes, ...(info.missing ? { missing: true } : {}) };
   };
@@ -110,11 +119,11 @@ async function pageReport(distDir, htmlName) {
   };
 }
 
-export async function sizeReport(distDir = 'dist') {
+export async function sizeReport(distDir = 'dist', mapsDir = '.build-maps') {
   const pages = {};
   const names = (await readdir(distDir)).filter((name) => name.endsWith('.html')).sort();
   for (const name of names) {
-    pages[name] = await pageReport(distDir, name);
+    pages[name] = await pageReport(distDir, mapsDir, name);
   }
   return { dist: distDir, pages };
 }
@@ -132,18 +141,19 @@ function formatReport(report) {
 }
 
 function parseArgs(argv) {
-  const args = { distDir: 'dist', json: false };
+  const args = { distDir: 'dist', mapsDir: '.build-maps', json: false };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--dist' && argv[i + 1]) args.distDir = argv[++i];
+    else if (argv[i] === '--maps' && argv[i + 1]) args.mapsDir = argv[++i];
     else if (argv[i] === '--json') args.json = true;
-    else throw new Error(`用法：npm run size -- [--dist <目录>] [--json]（不认识的参数 ${argv[i]}）`);
+    else throw new Error(`用法：npm run size -- [--dist <目录>] [--maps <目录>] [--json]（不认识的参数 ${argv[i]}）`);
   }
   return args;
 }
 
 async function main(argv) {
   const args = parseArgs(argv);
-  const report = await sizeReport(args.distDir);
+  const report = await sizeReport(args.distDir, args.mapsDir);
   process.stdout.write((args.json ? JSON.stringify(report, null, 2) : formatReport(report)) + '\n');
 }
 

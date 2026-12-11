@@ -11,7 +11,7 @@
   ],
   "scripts": {
     "dev": "parcel",
-    "build": "parcel build",
+    "build": "node scripts/build.mjs",
     "size": "node scripts/size-report.mjs",
     "test": "node --test"
   },
